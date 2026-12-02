@@ -23,7 +23,7 @@ REPO="white-rabbit"
 JOB="wonderland-white-rabbit"
 
 ATTACKER="alice:alice"          # the attacker: WRITE access to the repo
-JAUTH="admin:admin"             # a Jenkins user who can read the build console
+JAUTH="alice:alice"             # the player in Jenkins: reads build consoles, starts a build
 FLAG_FILE="${WR_FLAG_FILE:-/run/lab/casc_secrets/flag1}"
 DEADLINE=$(( $(date +%s) + ${WR_DEADLINE:-300} ))
 

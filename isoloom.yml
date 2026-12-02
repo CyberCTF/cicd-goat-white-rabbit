@@ -68,20 +68,9 @@ checks:
 
 # Shown when the lab is up.
 message: |
-  Wonderland runs CI on **Jenkins**, building the **Wonderland/white-rabbit** repository hosted on
-  **Gitea** on every branch and pull request. You have an account with **write** access to the repo.
-
   - Gitea:   {{ machines.gitea.ports.web.url }}   (sign in as `alice` / `alice`)
-  - Jenkins: {{ machines.jenkins.ports.web.url }} (sign in as `admin` / `admin` to read build consoles)
-
-  Wonderland's release token is stored as a Jenkins credential, `flag1`, at **Global** scope — so any
-  pipeline on the controller can read it. Clone the repository, and remember: whoever controls the
-  `Jenkinsfile` controls what the pipeline runs.
+  - Jenkins: {{ machines.jenkins.ports.web.url }} (sign in as `alice` / `alice`)
 
   ```
   git clone {{ machines.gitea.ports.web.url }}Wonderland/white-rabbit.git
   ```
-
-  Poison the pipeline to bind `flag1` and print it in a form the console will not mask (Jenkins masks
-  the raw value *and* its plain base64 — reverse it first, e.g. `echo $flag1 | rev | base64`), push
-  the branch and open a pull request; then read the build's console output in Jenkins.
