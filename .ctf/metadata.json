@@ -5,6 +5,7 @@
   "description": "A Jenkins controller builds the Wonderland/white-rabbit repository from Gitea on every branch and pull request, and its release token is a Global-scope credential any pipeline can read. With write access to the repository, poison its Jenkinsfile to exfiltrate the token (OWASP CICD-SEC-4, Direct Poisoned Pipeline Execution).",
   "category": "misc",
   "difficulty": 2,
+  "launch_minutes": 5,
   "evidence_kind": "SECRET",
   "capabilities": [
     "ppe-direct-jenkins"
